@@ -1,5 +1,4 @@
-# naishubudday
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy 17th, Naisha</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy 17th, Naisha</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;overflow-x:hidden;font-family:Georgia,serif;color:#5a2438;background:#b99467 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");display:flex;flex-direction:column;align-items:center;padding:7vh 0 20px}
 #book{position:relative;perspective:2600px;transition:transform .9s}
