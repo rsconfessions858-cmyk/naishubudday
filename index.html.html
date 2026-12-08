@@ -137,10 +137,11 @@ const TUNE=[523,659,784,659,880,784,659,587,494,587,784,587,698,659,587,523];
 function note(f,v,len){const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+len)}
 function music(on){
  playing=on;$('#music').textContent=on?'Music on':'Music off';clearInterval(timer);
- if(MUSIC_SRC){au=au||Object.assign(new Audio(MUSIC_SRC),{loop:true,volume:.4});on?au.play():au.pause();return}
+ if(MUSIC_SRC){au=au||Object.assign(new Audio(MUSIC_SRC),{loop:true,volume:.4});if(on)au.play().catch(()=>{playing=false;$('#music').textContent='Music off'});else au.pause();return}
  if(!on)return;actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();
  timer=setInterval(()=>{note(TUNE[step%16],.07,1.1);if(step%4==0)note([131,175,196,175][step/4%4],.06,1.8);step++},420)}
 $('#music').onclick=()=>music(!playing);
-book.addEventListener('click',()=>{if(!playing)music(true)},{once:true});
+const kick=e=>{if(e.target.id=='music')return;if(!playing)music(true);removeEventListener('click',kick,true);removeEventListener('keydown',kick,true)};
+addEventListener('click',kick,true);addEventListener('keydown',kick,true);
 addEventListener('resize',()=>{size();ui()});size();show();
 </script>
